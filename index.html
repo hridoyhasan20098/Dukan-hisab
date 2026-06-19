@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="profile.jpg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+
+<title>হৃদয় | Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+body { 
+font-family: 'Hind Siliguri', sans-serif; 
+background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+background-size: 400% 400%;
+animation: gradientMove 15s ease infinite;
+color: #fff; 
+min-height: 100vh;
+}
+@keyframes gradientMove {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+
+body.dark {
+background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+nav { 
+background: rgba(0,0,0,0.3); 
+backdrop-filter: blur(10px);
+padding: 20px 0; 
+position: sticky; 
+top: 0; 
+z-index: 100; 
+border-bottom: 2px solid rgba(255,255,255,0.2);
+}
+nav .nav-container { 
+max-width: 1100px; 
+margin: auto; 
+padding: 0 20px; 
+display: flex; 
+justify-content: space-between; 
+align-items: center; 
+}
+nav h2 { 
+font-size: 28px; 
+font-weight: 700; 
+text-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+nav ul { 
+list-style: none; 
+display: flex; 
+gap: 20px; 
+align-items: center; 
+flex-wrap: wrap;
+}
+nav a { 
+color: white; 
+text-decoration: none; 
+font-weight: 600; 
+font-size: 15px;
+padding: 8px 15px;
+border-radius: 20px;
+transition: 0.3s;
+}
+nav a:hover { 
+background: rgba(255,255,255,0.2);
+transform: scale(1.1);
+}
+.theme-btn { 
+background: white; 
+color: #667eea; 
+border: none; 
+padding: 10px 18px; 
+border-radius: 25px; 
+cursor: pointer; 
+font-weight: 700; 
+font-size: 14px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+transition: 0.3s;
+}
+.theme-btn:hover { transform: scale(1.1) rotate(5deg); }
+
+.container { 
+max-width: 1100px; 
+margin: 0 auto; 
+padding: 50px 20px; 
+}
+
+.section-title { 
+font-size: 42px; 
+font-weight: 700; 
+text-align: center; 
+margin-bottom: 40px; 
+text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+animation: bounce 2s infinite;
+}
+@keyframes bounce {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-10px); }
+}
+
+.section { 
+background: rgba(255,255,255,0.15); 
+backdrop-filter: blur(15px);
+padding: 40px; 
+border-radius: 25px; 
+margin-bottom: 40px; 
+border: 2px solid rgba(255,255,255,0.3);
+box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+transition: 0.4s;
+}
+.section:hover {
+transform: translateY(-8px) scale(1.02);
+box-shadow: 0 15px 40px rgba(255,255,255,0.3);
+}
+
+/* About */
+.about { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+.about img { 
+width: 200px; 
+height: 200px; 
+border-radius: 50%; 
+object-fit: cover; 
+border: 5px solid white;
+box-shadow: 0 0 30px rgba(255,255,255,0.5);
+animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+from { box-shadow: 0 0 20px rgba(255,255,255,0.5); }
+to { box-shadow: 0 0 40px rgba(255,255,255,0.8); }
+}
+.about h3 { font-size: 32px; margin-bottom: 15px; }
+.about p { font-size: 17px; line-height: 1.8; }
+
+/* Project */
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+.project-card { 
+background: rgba(255,255,255,0.2); 
+padding: 30px; 
+border-radius: 20px; 
+border: 2px solid rgba(255,255,255,0.3);
+transition: 0.4s;
+cursor: pointer;
+}
+.project-card:hover { 
+transform: translateY(-10px) rotate(2deg);
+background: rgba(255,255,255,0.3);
+box-shadow: 0 10px 30px rgba(255,255,255,0.4);
+}
+.project-card h4 { 
+font-size: 22px; 
+margin-bottom: 10px;
+color: #fff;
+}
+
+/* Note */
+.note-box { 
+background: rgba(255,255,0,0.2); 
+padding: 20px; 
+border-left: 5px solid yellow; 
+border-radius: 15px; 
+margin: 15px 0; 
+font-size: 16px;
+}
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.card { 
+background: rgba(255,255,255,0.15); 
+border-radius: 20px; 
+overflow: hidden; 
+border: 3px solid rgba(255,255,255,0.3);
+transition: 0.4s;
+}
+.card:hover { 
+transform: scale(1.08) rotate(-2deg);
+box-shadow: 0 15px 40px rgba(255,255,255,0.4);
+}
+.card img { 
+width: 100%; 
+height: 250px; 
+object-fit: cover; 
+transition: 0.4s;
+}
+.card:hover img { transform: scale(1.15); }
+
+/* Contact */
+.contact { text-align: center; }
+.btn { 
+display: inline-block; 
+background: linear-gradient(45deg, #ff6b6b, #feca57);
+color: white; 
+padding: 16px 35px; 
+border-radius: 30px; 
+text-decoration: none; 
+font-weight: 700; 
+font-size: 17px;
+box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+transition: 0.3s;
+animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+0% { transform: scale(1); }
+50% { transform: scale(1.05); }
+100% { transform: scale(1); }
+}
+.btn:hover { 
+transform: scale(1.15) rotate(-3deg);
+box-shadow: 0 10px 30px rgba(255,255,255,0.5);
+}
+.counter { 
+background: rgba(0,0,0,0.3); 
+color: white; 
+padding: 12px 25px; 
+border-radius: 25px; 
+display: inline-block; 
+margin-top: 25px; 
+font-size: 18px;
+font-weight: 600;
+border: 2px solid white;
+}
+
+/* WhatsApp */
+.whatsapp { 
+position: fixed; 
+bottom: 25px; 
+right: 25px; 
+background: #25D366; 
+width: 65px; 
+height: 65px; 
+border-radius: 50%; 
+display: flex; 
+align-items: center; 
+justify-content: center; 
+font-size: 35px; 
+color: white; 
+text-decoration: none; 
+box-shadow: 0 8px 25px rgba(37,211,102,0.6); 
+z-index: 999; 
+animation: bounce 1.5s infinite;
+}
+.whatsapp:hover { transform: scale(1.2) rotate(360deg); }
+
+footer { 
+text-align: center; 
+padding: 30px; 
+color: white; 
+font-size: 16px;
+margin-top: 60px;
+background: rgba(0,0,0,0.3);
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-container">
+<h2>হৃদয়</h2>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#project">Project</a></li>
+<li><a href="#note">Note</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><button class="theme-btn" onclick="toggleTheme()">🌙 Dark</button></li>
+</ul>
+</div>
+</nav>
+
+<div class="container">
+
+<div class="section" id="about">
+<h2 class="section-title">About Me ✨</h2>
+<div class="about">
+<img src="profile.jpg" alt="হৃদয়">
+<div>
+<h3>হৃদয় হাসান !</h3>
+<p>আমি Web Designer & Developer। নতুন কিছু বানাতে ভালোবাসি। কোডিং আমার নেশা আর ক্রিয়েটিভিটি আমার শক্তি!</p>
+</div>
+</div>
+</div>
+
+<div class="section" id="project">
+<h2 class="section-title">My Projects 🚀</h2>
+<div class="project-grid">
+<div class="project-card">
+<h4>🎨 Portfolio Site</h4>
+<p>!</p>
+</div>
+<div class="project-card">
+<h4>🧮 Calculator App</p>
+</div>
+<div class="project-card">
+<h4>E Commerce Apps
+</p>
+</div>
+</div>
+</div>
+
+<div class="section" id="note">
+<h2 class="section-title">My Notes 📝</h2>
+<div class="note-box"><b>টিপস 1:</b> প্রতিদিন কোডিং করো, এক্সপার্ট হয়ে যাবা!</div>
+<div class="note-box"><b>টিপস 2:</b> ডিজাইনে কালার ইউজ করো, বোরিং লাগবে না!</div>
+</div>
+
+<h2 class="section-title" id="gallery">Gallery 📸</h2>
+<div class="gallery">
+<div class="card"><img src="profile.jpg" alt="ছবি 1"></div>
+<div class="card"><img src="raju.jpg" alt="ছবি 2"></div>
+<div class="card"><img src="hridoy.jpg" alt="ছবি 3"></div>
+</div>
+
+<div class="section contact" id="contact">
+<h2 class="section-title">Contact Me 📞</h2>
+<p style="font-size: 18px; margin-bottom: 20px;">আমার সাথে আড্ডা দিতে চাও?</p>
+<a href="https://facebook.com/hridoyhasan6" target="_blank" class="btn">Facebook এ যাও</a>
+<p style="margin-top: 25px; font-size: 17px;">Email: hridoyhasan20098@gmail.com</p>
+
+<div class="counter">👁️ ভিজিটর: <span id="count">0</span></div>
+
+<audio controls loop="" style="margin-top: 30px; width: 100%; max-width: 400px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));">
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+</div>
+</div>
+
+<footer>© 2026 হৃদয়। ধন্যবাদ সকলকে ❤️</footer>
+
+<a href="https://wa.me/8801XXXXXXXXX" target="_blank" class="whatsapp">💬</a>
+
+<script>
+// Auto Dark/Light
+if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+document.body.classList.add('dark');
+document.querySelector('.theme-btn').innerHTML = '☀️ Light';
+}
+
+function toggleTheme() {
+document.body.classList.toggle('dark');
+const btn = document.querySelector('.theme-btn');
+btn.innerHTML = document.body.classList.contains('dark') ? '☀️ Light' : '🌙 Dark';
+}
+
+// Visitor Counter
+let count = localStorage.getItem('visits') || 0;
+count++;
+localStorage.setItem('visits', count);
+document.getElementById('count').innerText = count;
+</script>
+<script>
+if('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/service-worker.js');
+}
+</script>
+</body>
+</html>
